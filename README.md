@@ -21,6 +21,47 @@ git clone <repo-url> data/plugins/astrbot_plugin_project_assistant
 
 然后在 AstrBot 管理面板启用插件，按需配置 QQ 官方机器人平台和当前使用的 LLM 服务。
 
+## Run With AstrBot
+
+本插件不能单独启动，它需要由 AstrBot 加载运行。
+
+源码方式启动 AstrBot：
+
+```bash
+git clone https://github.com/AstrBotDevs/AstrBot.git
+cd AstrBot
+uv sync
+uv run main.py
+```
+
+Docker 方式启动 AstrBot：
+
+```bash
+mkdir astrbot
+cd astrbot
+docker run -itd -p 6185:6185 -p 6199:6199 -v $PWD/data:/AstrBot/data --name astrbot soulter/astrbot:latest
+```
+
+启动后访问管理面板：
+
+```text
+http://localhost:6185
+```
+
+将插件克隆到 AstrBot 的 `data/plugins/` 后，重启 AstrBot 或在管理面板中刷新插件列表。
+
+## Publish To GitHub
+
+先在 GitHub 新建一个空仓库，不要勾选 README、.gitignore 或 License。然后在本插件目录执行：
+
+```bash
+git remote add origin https://github.com/<your-name>/astrbot_plugin_project_assistant.git
+git push -u origin main
+git push origin v0.1.0
+```
+
+如果远程仓库已经存在内容，先确认是否需要保留远程文件，再决定是否合并或清空远程仓库。
+
 ## Local Development
 
 ```bash
