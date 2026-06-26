@@ -6,7 +6,7 @@ from typing import Any, Dict, Iterable, List, Optional
 try:
     from astrbot.api import logger
     from astrbot.api.event import AstrMessageEvent, filter
-    from astrbot.api.star import Context, Star, register
+    from astrbot.api.star import Context, Star
 except Exception:  # pragma: no cover - lets unit tests import without AstrBot.
     logger = None
     AstrMessageEvent = Any
@@ -25,12 +25,6 @@ except Exception:  # pragma: no cover - lets unit tests import without AstrBot.
             return decorator
 
     filter = _Filter()  # type: ignore[assignment]
-
-    def register(*_args: Any, **_kwargs: Any):
-        def decorator(cls: Any) -> Any:
-            return cls
-
-        return decorator
 
 
 PLUGIN_DIR = Path(__file__).resolve().parent
@@ -167,13 +161,9 @@ def _sender_name(event: AstrMessageEvent) -> str:
     return "unknown"
 
 
-@register(
-    "astrbot_plugin_project_assistant",
-    "Mai",
-    "QQ 群项目助手：需求整理、任务拆分、聊天总结、风险提取和项目资料问答。",
-    "0.1.0",
-)
 class ProjectAssistantPlugin(Star):
+    """QQ 群项目助手：需求整理、任务拆分、聊天总结、风险提取和项目资料问答。"""
+
     def __init__(self, context: Context, config: Optional[Dict[str, Any]] = None) -> None:
         super().__init__(context)
         self.config = normalize_config(config)
