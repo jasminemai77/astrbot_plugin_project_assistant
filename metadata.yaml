@@ -1,0 +1,5 @@
+name: astrbot_plugin_project_assistant
+desc: QQ 群项目助手，支持需求整理、任务拆分、聊天总结、风险提取和项目资料问答。
+version: v0.1.0
+author: Mai
+repo: https://github.com/your-name/astrbot_plugin_project_assistant

@@ -1,0 +1,49 @@
+# AstrBot Project Assistant
+
+一个基于 AstrBot 的 QQ 项目助手插件，适合在 QQ 群中整理需求、拆分任务、总结讨论、提取风险和记录项目资料。
+
+## Features
+
+- `/项目帮助`：查看命令列表。
+- `/项目总结 <聊天记录或背景>`：总结结论、待办、负责人和风险。
+- `/项目任务 <需求或目标>`：拆分成可执行任务。
+- `/项目风险 <计划或需求>`：提取风险与阻塞。
+- `/项目问 <问题>`：基于项目记忆回答项目问题。
+- `/项目记录 <内容>`：记录一条重要项目记忆。
+
+## Install
+
+在 AstrBot 根目录下执行：
+
+```bash
+git clone <repo-url> data/plugins/astrbot_plugin_project_assistant
+```
+
+然后在 AstrBot 管理面板启用插件，按需配置 QQ 官方机器人平台和当前使用的 LLM 服务。
+
+## Local Development
+
+```bash
+python -m pytest
+python -m py_compile main.py
+```
+
+插件运行数据默认写入 `data/project_memory.json`，该目录已被 `.gitignore` 排除。
+
+## Configuration
+
+配置项见 `_conf_schema.json`：
+
+- `default_language`：默认回复语言。
+- `enable_group_summary`：是否启用群聊总结能力。
+- `max_context_messages`：构造上下文时最多参考的消息数量。
+- `project_docs_path`：项目资料目录或文件路径。
+- `memory_file`：项目记忆 JSON 文件路径。
+
+## Security
+
+不要提交 QQ 官方机器人密钥、App Secret、LLM API Key、`.env`、运行日志或真实用户聊天数据。
+
+## License
+
+MIT
