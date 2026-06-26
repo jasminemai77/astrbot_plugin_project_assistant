@@ -23,5 +23,15 @@
     "description": "项目记忆 JSON 文件路径",
     "type": "string",
     "default": ""
+  },
+  "enable_drift_bottle": {
+    "description": "是否启用漂流瓶功能",
+    "type": "bool",
+    "default": true
+  },
+  "bottle_file": {
+    "description": "漂流瓶 JSON 文件路径，留空则使用插件 data/drift_bottles.json",
+    "type": "string",
+    "default": ""
   }
 }

@@ -3,5 +3,7 @@
   "enable_group_summary": true,
   "max_context_messages": 30,
   "project_docs_path": "",
-  "memory_file": ""
+  "memory_file": "",
+  "enable_drift_bottle": true,
+  "bottle_file": ""
 }

@@ -1,6 +1,14 @@
 from pathlib import Path
 
-from main import append_memory, format_memory_context, load_memory, normalize_config
+from main import (
+    append_memory,
+    bottle_stats,
+    format_memory_context,
+    load_memory,
+    normalize_config,
+    pick_bottle,
+    throw_bottle,
+)
 
 
 def test_memory_round_trip(tmp_path: Path) -> None:
@@ -28,3 +36,15 @@ def test_normalize_config_uses_defaults() -> None:
 
     assert config["default_language"] == "简体中文"
     assert config["max_context_messages"] == 5
+    assert config["enable_drift_bottle"] is True
+
+
+def test_drift_bottle_round_trip(tmp_path: Path) -> None:
+    bottle_file = tmp_path / "drift_bottles.json"
+
+    throw_bottle("今天记得写周报", bottle_file, "Alice")
+    picked = pick_bottle(bottle_file)
+
+    assert picked is not None
+    assert picked["content"] == "今天记得写周报"
+    assert bottle_stats(bottle_file) == {"total": 1, "picked_total": 1}

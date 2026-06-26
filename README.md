@@ -10,6 +10,9 @@
 - `/项目风险 <计划或需求>`：提取风险与阻塞。
 - `/项目问 <问题>`：基于项目记忆回答项目问题。
 - `/项目记录 <内容>`：记录一条重要项目记忆。
+- `/漂流瓶扔 <内容>`：投放一个匿名漂流瓶。
+- `/漂流瓶捡`：随机捡起一个漂流瓶。
+- `/漂流瓶统计`：查看漂流瓶数量和被捡起次数。
 
 ## Install
 
@@ -80,6 +83,8 @@ python -m py_compile main.py
 - `max_context_messages`：构造上下文时最多参考的消息数量。
 - `project_docs_path`：项目资料目录或文件路径。
 - `memory_file`：项目记忆 JSON 文件路径。
+- `enable_drift_bottle`：是否启用漂流瓶功能。
+- `bottle_file`：漂流瓶 JSON 文件路径。
 
 ## Security
 
