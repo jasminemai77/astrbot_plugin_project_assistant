@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# IDE
+.idea/
+.vscode/
+
+# Runtime secrets and local config
+.env
+*.env
+cmd_config.json
+mcp_server.json
+cookies.json
+session/
+configs/session/
+configs/config.yaml
+
+# AstrBot runtime data
+AstrBotCore/data/attachments/
+AstrBotCore/data/backups/
+AstrBotCore/data/chat_history/
+AstrBotCore/data/config/
+AstrBotCore/data/dist/
+AstrBotCore/data/knowledge_base/
+AstrBotCore/data/logs/
+AstrBotCore/data/plugin_data/
+AstrBotCore/data/site-packages/
+AstrBotCore/data/temp/
+AstrBotCore/data/webchat/
+AstrBotCore/data/*.db
+AstrBotCore/data/*.db-shm
+AstrBotCore/data/*.db-wal
+AstrBotCore/data/*.sqlite
+AstrBotCore/data/cmd_config.json
+AstrBotCore/data/mcp_server.json
+AstrBotCore/data/plugins.json
+AstrBotCore/data/skills.json
+AstrBotCore/data/astrbot_plugin_essential_data.json
+AstrBotCore/data/dashboard.zip
+
+# Local AstrBot wrapper data
+AstrBot/data/
+
+# Logs and temporary files
+logs/
+temp/
+*.log
+
+# Node/dashboard build artifacts
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+.pnpm-store/
+package-lock.json
+yarn.lock
+
+# OS
+.DS_Store
+Thumbs.db
